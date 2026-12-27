@@ -10,17 +10,11 @@ LXBS.LoadPatched("media/lua/shared/BanditUtils.lua", {
         id = "id_por_jugador_local",
         count = 1,
         find = [=[
-        if gamemode == "Multiplayer" then
-            id = character:getOnlineID()
-        else
-            id = 1
-        end]=],
+            id = 1 -- fixme! getPlayerNum(player)
+]=],
         repl = [=[
-        if gamemode == "Multiplayer" then
-            id = character:getOnlineID()
-        else
             id = LXBS.LocalPlayerId(character)
-        end]=],
+]=],
     },
     {
         id = "objetivo_solo_vivos",

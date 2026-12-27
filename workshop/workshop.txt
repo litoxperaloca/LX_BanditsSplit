@@ -11,7 +11,7 @@ description=[*][b]Damage goes to the right player[/b] - Bandits detect, chase, h
 description=[*][b]Players stop being indistinguishable[/b] - Outside online multiplayer, Bandits gave every player the same character ID - literally the number 1.
 description=[*][b]Visibility uses your own light[/b] - How visible a character is was always computed with player 1's light level, which includes player 1's vision cone.
 description=[*][b]Companions follow who recruited them[/b] - A recruited companion followed player 1 no matter who recruited them.
-description=[*][b]Raids and ambient AI spread out[/b] - Raids spawn around any player. Bandit chatter, endurance and task sounds use the nearest player instead of player 1.
+description=[*][b]Raids and ambient AI spread out[/b] - Raids spawn around any player. Bandit chatter and task sounds use the nearest player instead of player 1.
 description=[*][b]Bandits investigate noise from anyone *(optional)*[/b] - When any local player makes a loud noise - a gunshot, an alarm, banging on a door - hostile bandits that heard it remember the…
 description=[/list]
 description=[b]Requires:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3268487204]Bandits[/url]

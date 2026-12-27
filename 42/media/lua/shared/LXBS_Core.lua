@@ -52,17 +52,20 @@ function LXBS.SenderPlayer()
     return getSpecificPlayer(0) or LXBS.FirstLocalPlayer()
 end
 
+-- Bandits llama a esta y a AnyLocalPlayerNear por cada bandido o zombi en cada cuadro: van
+-- con un bucle simple, sin crear una funcion por llamada.
 function LXBS.NearestLocalPlayer(obj)
     if not obj then return getSpecificPlayer(0) end
     local ox, oy = obj:getX(), obj:getY()
     local best, bestD = nil, math.huge
-    LXBS.ForEachLocalPlayer(function(p)
-        if p:isAlive() then
+    for i = 0, 3 do
+        local p = getSpecificPlayer(i)
+        if p and p:isAlive() then
             local dx, dy = p:getX() - ox, p:getY() - oy
             local d = dx * dx + dy * dy
             if d < bestD then best, bestD = p, d end
         end
-    end)
+    end
     return best or getSpecificPlayer(0)
 end
 
@@ -100,17 +103,16 @@ function LXBS.LightIndexFor(character)
 end
 
 function LXBS.AnyLocalPlayerNear(x, y, z, distSq, maxDz)
-    local found = false
-    LXBS.ForEachLocalPlayer(function(p)
-        if p:isAlive() then
+    for i = 0, 3 do
+        local p = getSpecificPlayer(i)
+        if p then
             local dx, dy = p:getX() - x, p:getY() - y
-            if dx * dx + dy * dy < distSq and math.abs(p:getZ() - z) < maxDz then
-                found = true
-                return false
+            if dx * dx + dy * dy < distSq and math.abs(p:getZ() - z) < maxDz and p:isAlive() then
+                return true
             end
         end
-    end)
-    return found
+    end
+    return false
 end
 
 -- El empujon solo afecta al jugador que realmente esta al lado del bandido.
@@ -173,10 +175,46 @@ local function countOccurrences(src, find)
     return n
 end
 
-LXBS._plainReplace = plainReplace -- expuesto para pruebas
+-- Aplica la lista de parches a un texto. Devuelve texto, aplicados, omitidos y ausentes.
+-- Bandits instala una carpeta por version del juego y el codigo cambia entre ellas: `alts`
+-- son variantes del mismo parche y se usa la primera que encaje. `optional` marca parches
+-- de algo que el autor quito en versiones nuevas: si no aparece no es un problema.
+local function applyPatches(src, patches)
+    local text, applied, skipped, absent = src, {}, {}, {}
+    for _, p in ipairs(patches) do
+        local variants = { p }
+        for _, alt in ipairs(p.alts or {}) do variants[#variants + 1] = alt end
+        local done, found, detail = false, 0, nil
+        for _, v in ipairs(variants) do
+            local expected = v.count or 1
+            local n = countOccurrences(text, v.find)
+            if n == expected then
+                text = plainReplace(text, v.find, v.repl)
+                done = true
+                break
+            end
+            found = found + n
+            if detail == nil or n > 0 then
+                detail = p.id .. " (encontrado " .. n .. ", esperado " .. expected .. ")"
+            end
+        end
+        if done then
+            applied[#applied + 1] = p.id
+        elseif p.optional and found == 0 then
+            absent[#absent + 1] = p.id
+        else
+            skipped[#skipped + 1] = detail
+        end
+    end
+    return text, applied, skipped, absent
+end
+
+LXBS._plainReplace = plainReplace -- expuestos para pruebas
+LXBS._applyPatches = applyPatches
 
 -- rel: ruta dentro del mod Bandits (p.ej. "media/lua/client/BanditUpdate.lua")
--- patches: lista de { id=, find=, repl=, count= } (count = ocurrencias exactas esperadas)
+-- patches: lista de { id=, find=, repl=, count=, alts=, optional= } (count = ocurrencias
+-- exactas esperadas)
 function LXBS.LoadPatched(rel, patches)
     local src = readModFile(LXBS.TARGET_MOD, rel)
     if not src then
@@ -184,18 +222,7 @@ function LXBS.LoadPatched(rel, patches)
         return false
     end
 
-    local applied, skipped = {}, {}
-    local patched = src
-    for _, p in ipairs(patches) do
-        local expected = p.count or 1
-        local n = countOccurrences(patched, p.find)
-        if n == expected then
-            patched = plainReplace(patched, p.find, p.repl)
-            applied[#applied + 1] = p.id
-        else
-            skipped[#skipped + 1] = p.id .. " (encontrado " .. n .. ", esperado " .. expected .. ")"
-        end
-    end
+    local patched, applied, skipped, absent = applyPatches(src, patches)
 
     local chunk, err = loadstring(patched, "@Bandits/" .. rel)
     if not chunk then
@@ -212,7 +239,7 @@ function LXBS.LoadPatched(rel, patches)
     if #skipped > 0 then
         log(rel .. ": " .. #applied .. " parches OK, OMITIDOS: " .. table.concat(skipped, "; "))
     else
-        log(rel .. ": " .. #applied .. "/" .. #patches .. " parches OK")
+        log(rel .. ": " .. #applied .. "/" .. (#patches - #absent) .. " parches OK")
     end
 
     if LXBS.DRY_RUN then return true end -- usado solo por el test offline

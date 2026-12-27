@@ -16,6 +16,7 @@ local spottedScore = square:getLightLevel(LXBS.LightIndexFor(player))]=],
     },
     {
         id = "respiracion_jugador_cercano",
+        optional = true,
         count = 1,
         find = [=[
 local function ManageEndurance(bandit)
@@ -30,15 +31,30 @@ local function ManageEndurance(bandit)
         id = "zombies_sin_jugador1",
         count = 1,
         find = [=[
+    local player = specificPlayer(0)
+    if not player then return end
+
+    local target = zombie:getTarget()]=],
+        repl = [=[
+    local player = LXBS.SenderPlayer()
+    if not player then return end
+
+    local target = zombie:getTarget()]=],
+        alts = {
+            {
+                count = 1,
+                find = [=[
 local function UpdateZombies(zombie)
 
     local player = getSpecificPlayer(0)
     if not player then return end]=],
-        repl = [=[
+                repl = [=[
 local function UpdateZombies(zombie)
 
     local player = LXBS.SenderPlayer()
     if not player then return end]=],
+            },
+        },
     },
     {
         id = "zombies_cerca_de_cualquier_jugador",
@@ -46,23 +62,49 @@ local function UpdateZombies(zombie)
         find = [=[
     local px, py, pz = player:getX(), player:getY(), player:getZ()
     local distPlayer2 = ((px - zx) * (px - zx)) + ((py - zy) * (py - zy))
-    if distPlayer2 < 4 and math.abs(pz - zz) < 0.3 then
+    if distPlayer2 < 4 and mathAbs(pz - zz) < 0.3 then
         return
     end]=],
         repl = [=[
     if LXBS.AnyLocalPlayerNear(zx, zy, zz, 4, 0.3) then
         return
     end]=],
+        alts = {
+            {
+                count = 1,
+                find = [=[
+    local px, py, pz = player:getX(), player:getY(), player:getZ()
+    local distPlayer2 = ((px - zx) * (px - zx)) + ((py - zy) * (py - zy))
+    if distPlayer2 < 4 and math.abs(pz - zz) < 0.3 then
+        return
+    end]=],
+                repl = [=[
+    if LXBS.AnyLocalPlayerNear(zx, zy, zz, 4, 0.3) then
+        return
+    end]=],
+            },
+        },
     },
     {
         id = "sonido_tarea_jugador_cercano",
         count = 1,
         find = [=[
         if task.sound then
-            local player = getSpecificPlayer(0)]=],
+            local player = specificPlayer(0)]=],
         repl = [=[
         if task.sound then
             local player = LXBS.NearestLocalPlayer(bandit)]=],
+        alts = {
+            {
+                count = 1,
+                find = [=[
+        if task.sound then
+            local player = getSpecificPlayer(0)]=],
+                repl = [=[
+        if task.sound then
+            local player = LXBS.NearestLocalPlayer(bandit)]=],
+            },
+        },
     },
     {
         id = "kills_del_que_mato",
@@ -84,6 +126,7 @@ local function UpdateZombies(zombie)
     },
     {
         id = "cadaver_remitente",
+        optional = true,
         count = 1,
         find = [=[
             local player = getSpecificPlayer(0)
@@ -94,18 +137,19 @@ local function UpdateZombies(zombie)
     },
     {
         id = "comandos_remitente",
-        count = 2,
-        find = [=[
-sendClientCommand(getSpecificPlayer(0), ]=],
-        repl = [=[
-sendClientCommand(LXBS.SenderPlayer(), ]=],
-    },
-    {
-        id = "puerta_square_remitente",
         count = 1,
         find = [=[
-local square = getSpecificPlayer(0):getSquare()]=],
+sendCommand(specificPlayer(0), ]=],
         repl = [=[
-local square = LXBS.SenderPlayer():getSquare()]=],
+sendCommand(LXBS.SenderPlayer(), ]=],
+        alts = {
+            {
+                count = 1,
+                find = [=[
+sendClientCommand(getSpecificPlayer(0), ]=],
+                repl = [=[
+sendClientCommand(LXBS.SenderPlayer(), ]=],
+            },
+        },
     },
 })

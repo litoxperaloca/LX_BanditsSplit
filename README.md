@@ -6,7 +6,7 @@
 
 > In split-screen every bandit action landed on player 1, whoever it was aimed at. Player 2 was a ghost that took no hits and dealt no consequences.
 
-`Project Zomboid B42.21+` · `v1.0.0` · `CC0`
+`Project Zomboid B42.21+` · `v1.0.1` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 
@@ -30,7 +30,7 @@ B42 keeps improving controller support, but it is still rough, and the aim-and-s
 - **Players stop being indistinguishable** — Outside online multiplayer, Bandits gave every player the same character ID — literally the number 1. Player 2 was not a separate person to the AI. Each local player now has a stable ID, and player 1 keeps the old one so existing saves carry over.
 - **Visibility uses your own light** — How visible a character is was always computed with player 1's light level, which includes player 1's vision cone. Now each player is judged by their own.
 - **Companions follow who recruited them** — A recruited companion followed player 1 no matter who recruited them. Now they follow their own master, falling back to the nearest living local player.
-- **Raids and ambient AI spread out** — Raids spawn around any player. Bandit chatter, endurance and task sounds use the nearest player instead of player 1. The kill counter on the character screen shows that screen's player's kills.
+- **Raids and ambient AI spread out** — Raids spawn around any player. Bandit chatter and task sounds use the nearest player instead of player 1. The kill counter on the character screen shows that screen's player's kills.
 - **Bandits investigate noise from anyone *(optional)*** — When any local player makes a loud noise — a gunshot, an alarm, banging on a door — hostile bandits that heard it remember the spot and go check it. Bandits already walks to a remembered position when it cannot see anyone; this just makes both players able to create one. Toggle and noise threshold in the options.
 
 ### Requirements
@@ -110,7 +110,7 @@ La B42 viene mejorando el soporte de mando, pero todavía deja mucho que desear,
 - **Los jugadores dejan de ser indistinguibles** — Fuera del multijugador online, Bandits le daba a todos los jugadores el mismo ID de personaje — literalmente el número 1. Para la IA, el jugador 2 no era otra persona. Ahora cada jugador local tiene un ID estable, y el jugador 1 conserva el viejo así que las partidas existentes siguen funcionando.
 - **La visibilidad usa tu propia luz** — Qué tan visible es un personaje se calculaba siempre con el nivel de luz del jugador 1, que incluye su cono de visión. Ahora a cada jugador se lo juzga por el suyo.
 - **Los compañeros siguen a quien los reclutó** — Un compañero reclutado seguía al jugador 1 sin importar quién lo hubiera reclutado. Ahora sigue a su propio dueño, y si no, al jugador local vivo más cercano.
-- **Las incursiones y la IA de ambiente se reparten** — Las incursiones aparecen alrededor de cualquier jugador. La charla de los bandidos, su resistencia y los sonidos de tareas usan al jugador más cercano en vez del 1. El contador de bajas de la pantalla de personaje muestra las bajas del jugador de esa pantalla.
+- **Las incursiones y la IA de ambiente se reparten** — Las incursiones aparecen alrededor de cualquier jugador. La charla de los bandidos y los sonidos de tareas usan al jugador más cercano en vez del 1. El contador de bajas de la pantalla de personaje muestra las bajas del jugador de esa pantalla.
 - **Los bandidos investigan ruidos de cualquiera *(opcional)*** — Cuando cualquier jugador local hace un ruido fuerte — un disparo, una alarma, golpear una puerta — los bandidos hostiles que lo escucharon guardan el lugar y van a revisarlo. Bandits ya camina hasta una posición recordada cuando no ve a nadie; esto solo hace que ambos jugadores puedan generar una. Interruptor y umbral de ruido en las opciones.
 
 ### Requisitos
@@ -191,7 +191,7 @@ B42 продолжает улучшать поддержку контролле�
 - **Игроки перестают быть неразличимыми** — Вне сетевой игры Bandits выдавал всем игрокам одинаковый идентификатор персонажа — буквально число 1. Для ИИ второй игрок не был отдельным человеком. Теперь у каждого локального игрока свой устойчивый идентификатор, а первый сохраняет прежний, так что существующие сохранения продолжают работать.
 - **Видимость считается по вашему свету** — Насколько персонаж заметен, всегда считалось по уровню освещения первого игрока, включающему его конус обзора. Теперь каждого оценивают по его собственному.
 - **Напарники следуют за тем, кто их нанял** — Нанятый напарник шёл за первым игроком независимо от того, кто его нанял. Теперь он следует за своим хозяином, а если того нет — за ближайшим живым локальным игроком.
-- **Рейды и фоновый ИИ распределяются** — Рейды появляются вокруг любого игрока. Реплики бандитов, их выносливость и звуки задач используют ближайшего игрока, а не первого. Счётчик убийств в окне персонажа показывает убийства игрока этого экрана.
+- **Рейды и фоновый ИИ распределяются** — Рейды появляются вокруг любого игрока. Реплики бандитов и звуки задач используют ближайшего игрока, а не первого. Счётчик убийств в окне персонажа показывает убийства игрока этого экрана.
 - **Бандиты расследуют шум от любого *(необязательно)*** — Когда любой локальный игрок создаёт громкий звук — выстрел, сигнализацию, удары в дверь — враждебные бандиты, услышавшие его, запоминают место и идут проверить. Bandits и так идёт к запомненной позиции, когда никого не видит; это лишь позволяет обоим игрокам такую позицию создавать. Переключатель и порог громкости в настройках.
 
 ### Требования
