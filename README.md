@@ -6,7 +6,7 @@
 
 > In split-screen every bandit action landed on player 1, whoever it was aimed at. Player 2 was a ghost that took no hits and dealt no consequences.
 
-`Project Zomboid B42.21+` · `v1.0.1` · `CC0`
+`Project Zomboid B42.21+` · `v1.1.0` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 
@@ -31,6 +31,7 @@ B42 keeps improving controller support, but it is still rough, and the aim-and-s
 - **Visibility uses your own light** — How visible a character is was always computed with player 1's light level, which includes player 1's vision cone. Now each player is judged by their own.
 - **Companions follow who recruited them** — A recruited companion followed player 1 no matter who recruited them. Now they follow their own master, falling back to the nearest living local player.
 - **Raids and ambient AI spread out** — Raids spawn around any player. Bandit chatter and task sounds use the nearest player instead of player 1. The kill counter on the character screen shows that screen's player's kills.
+- **Raid markers for everyone** — The arrow that warns you about an arriving group was only for player 1, right on the dividing line. Now each player gets their own, on their half, with their own distance and direction.
 - **Bandits investigate noise from anyone *(optional)*** — When any local player makes a loud noise — a gunshot, an alarm, banging on a door — hostile bandits that heard it remember the spot and go check it. Bandits already walks to a remembered position when it cannot see anyone; this just makes both players able to create one. Toggle and noise threshold in the options.
 
 ### Requirements
@@ -63,7 +64,7 @@ Options → MODS → **LX Bandits Split-Screen Fix**. The split-screen fixes are
 ### Notes
 
 - **Bandits' own files are never shipped or overwritten.** They are read from your installed copy at load time, patched in memory and run from there — so this always runs on top of whatever Bandits version you have, and nothing of Bandits is redistributed.
-- Each patch is matched against an exact expected snippet. If Bandits updates and a snippet no longer matches, that one patch is skipped with a note in `console.txt` and the original code runs unchanged.
+- Each patch is matched against an exact expected snippet. If Bandits updates and a snippet no longer matches, that one patch is skipped, the original code runs unchanged, and you are told on screen when the game starts.
 - A summary of how many patches applied is printed in `console.txt` at game start.
 - Must load **after** Bandits. `loadModAfter` already declares this.
 
@@ -111,6 +112,7 @@ La B42 viene mejorando el soporte de mando, pero todavía deja mucho que desear,
 - **La visibilidad usa tu propia luz** — Qué tan visible es un personaje se calculaba siempre con el nivel de luz del jugador 1, que incluye su cono de visión. Ahora a cada jugador se lo juzga por el suyo.
 - **Los compañeros siguen a quien los reclutó** — Un compañero reclutado seguía al jugador 1 sin importar quién lo hubiera reclutado. Ahora sigue a su propio dueño, y si no, al jugador local vivo más cercano.
 - **Las incursiones y la IA de ambiente se reparten** — Las incursiones aparecen alrededor de cualquier jugador. La charla de los bandidos y los sonidos de tareas usan al jugador más cercano en vez del 1. El contador de bajas de la pantalla de personaje muestra las bajas del jugador de esa pantalla.
+- **Marcadores de incursión para todos** — La flecha que avisa que llega un grupo era solo del jugador 1, y quedaba justo sobre la línea del medio. Ahora cada uno tiene la suya, en su mitad, con su distancia y su dirección.
 - **Los bandidos investigan ruidos de cualquiera *(opcional)*** — Cuando cualquier jugador local hace un ruido fuerte — un disparo, una alarma, golpear una puerta — los bandidos hostiles que lo escucharon guardan el lugar y van a revisarlo. Bandits ya camina hasta una posición recordada cuando no ve a nadie; esto solo hace que ambos jugadores puedan generar una. Interruptor y umbral de ruido en las opciones.
 
 ### Requisitos
@@ -139,12 +141,12 @@ alcanza para todos los jugadores.
 
 ### Opciones
 
-Opciones → MODS → **LX Bandits arreglo pantalla dividida**. Los arreglos de pantalla dividida están siempre activos; las opciones solo controlan la IA opcional de investigar ruidos y su radio mínimo.
+Opciones → MODS → **LX Bandits: arreglo de pantalla dividida**. Los arreglos de pantalla dividida están siempre activos; las opciones solo controlan la IA opcional de investigar ruidos y su radio mínimo.
 
 ### Notas
 
 - **Los archivos de Bandits nunca se distribuyen ni se pisan.** Se leen de tu copia instalada al cargar, se parchean en memoria y se ejecutan desde ahí — así esto siempre corre sobre la versión de Bandits que tengas, y no se redistribuye nada de Bandits.
-- Cada parche se compara contra un fragmento exacto esperado. Si Bandits se actualiza y un fragmento deja de coincidir, ese parche se omite con un aviso en `console.txt` y el código original corre sin cambios.
+- Cada parche se compara contra un fragmento exacto esperado. Si Bandits se actualiza y un fragmento deja de coincidir, ese parche se omite, el código original corre sin cambios y se avisa en pantalla al empezar la partida.
 - Al iniciar la partida se imprime en `console.txt` un resumen de cuántos parches se aplicaron.
 - Debe cargar **después** de Bandits. El `loadModAfter` ya lo declara.
 
@@ -166,8 +168,8 @@ Si estos mods te arreglaron el coop, podés invitarme un café — [![ko-fi](htt
 - [LX Split-Screen Skills Boost](https://github.com/litoxperaloca/LX_SPLITSCREEN_SKILLS_IMPROVE) — Un piso de habilidades configurable por personaje local.
 - [LX Theodore Split-Screen Fix](https://github.com/litoxperaloca/LX_TheodoreSplit) — Theodore, el NPC familiar, reacciona a todos los jugadores locales y anda con mando.
 - [LX NPC Bases Split-Screen Fix](https://github.com/litoxperaloca/LX_NPCBasesSplit) — Los asentamientos de bandidos se abren en tu mitad de pantalla, andan con mando, y siguen apareciendo mientras viajas.
-- [LX HydeCo Underground Split-Screen Fix](https://github.com/litoxperaloca/LX_HydeCoSplit) — Cada jugador tiene su propio panel de respiracion bajo tierra, abierto y manejado con su propio mando.
-- [LX Heli Pack Split-Screen Fix](https://github.com/litoxperaloca/LX_HeliPackSplit) — Los dos jugadores pueden volar los helicopteros, cada uno con su mando y control analogico.
+- [LX HydeCo Underground Split-Screen Fix](https://github.com/litoxperaloca/LX_HydeCoSplit) — Cada jugador tiene su propio panel de respiración bajo tierra, abierto y manejado con su propio mando.
+- [LX Heli Pack Split-Screen Fix](https://github.com/litoxperaloca/LX_HeliPackSplit) — Los dos jugadores pueden volar los helicópteros, cada uno con su mando y control analógico.
 
 ---
 
@@ -192,6 +194,7 @@ B42 продолжает улучшать поддержку контролле�
 - **Видимость считается по вашему свету** — Насколько персонаж заметен, всегда считалось по уровню освещения первого игрока, включающему его конус обзора. Теперь каждого оценивают по его собственному.
 - **Напарники следуют за тем, кто их нанял** — Нанятый напарник шёл за первым игроком независимо от того, кто его нанял. Теперь он следует за своим хозяином, а если того нет — за ближайшим живым локальным игроком.
 - **Рейды и фоновый ИИ распределяются** — Рейды появляются вокруг любого игрока. Реплики бандитов и звуки задач используют ближайшего игрока, а не первого. Счётчик убийств в окне персонажа показывает убийства игрока этого экрана.
+- **Метки рейдов для всех** — Стрелка, предупреждающая о приближении группы, была только у первого игрока и висела прямо на линии раздела. Теперь у каждого своя, на своей половине, со своим расстоянием и направлением.
 - **Бандиты расследуют шум от любого *(необязательно)*** — Когда любой локальный игрок создаёт громкий звук — выстрел, сигнализацию, удары в дверь — враждебные бандиты, услышавшие его, запоминают место и идут проверить. Bandits и так идёт к запомненной позиции, когда никого не видит; это лишь позволяет обоим игрокам такую позицию создавать. Переключатель и порог громкости в настройках.
 
 ### Требования
@@ -225,7 +228,7 @@ B42 продолжает улучшать поддержку контролле�
 ### Примечания
 
 - **Файлы Bandits никогда не распространяются и не перезаписываются.** Они читаются из вашей установленной копии при загрузке, патчатся в памяти и запускаются оттуда — поэтому мод всегда работает поверх вашей версии Bandits, и ничего из Bandits не распространяется повторно.
-- Каждый патч сверяется с точным ожидаемым фрагментом. Если Bandits обновится и фрагмент перестанет совпадать, именно этот патч пропускается с записью в `console.txt`, а исходный код работает без изменений.
+- Каждый патч сверяется с точным ожидаемым фрагментом. Если Bandits обновится и фрагмент перестанет совпадать, именно этот патч пропускается, исходный код работает без изменений, а в начале игры на экране появляется сообщение.
 - При запуске игры в `console.txt` выводится сводка о том, сколько патчей применилось.
 - Должен загружаться **после** Bandits. `mod.info` уже это объявляет.
 

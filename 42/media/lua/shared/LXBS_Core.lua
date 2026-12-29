@@ -1,20 +1,14 @@
 --[[
-    LX_BanditsSplit - nucleo.
+    LX_BanditsSplit - nucleo (global LXBS).
 
-    1) Helpers "multi jugador local" (pantalla dividida) que usan los parches.
-    2) Cargador de parches de texto: lee el archivo ORIGINAL de Bandits (siempre la version
-       instalada), aplica sustituciones exactas y verificadas, y lo ejecuta en lugar del
-       original. Si una sustitucion no encuentra su texto (porque Bandits se actualizo),
-       esa sustitucion se omite y se avisa en console.txt; el resto del archivo funciona
-       igual que el original. Nunca se ejecuta un archivo dos veces.
+    Los archivos de este mod que viven en la MISMA ruta que uno de Bandits leen el ORIGINAL instalado,
+    le aplican reemplazos literales verificados y lo ejecutan en memoria (LXBS_Patch). Nada del autor se
+    redistribuye ni se pisa en disco. Aca estan las ayudas de pantalla dividida que usan esos parches.
 ]]
 
 LXBS = LXBS or {}
-LXBS.TARGET_MOD = "Bandits2"
-LXBS.report = LXBS.report or {}
 
-local function log(msg) print("[LX_BanditsSplit] " .. tostring(msg)) end
-LXBS.log = log
+require("LXBS_Patch").install(LXBS, require("LXBS_Target"), "LoadPatched")
 
 -- =====================================================================
 -- Helpers de jugadores locales
@@ -24,6 +18,32 @@ function LXBS.IsSP()
     local w = getWorld and getWorld()
     if not w then return true end
     return w:getGameMode() ~= "Multiplayer"
+end
+
+-- Jugadores y posiciones, una vez por cuadro. Bandits pregunta por el jugador mas cercano por cada bandido
+-- y cada zombi en cada cuadro: con esto son cuentas de Lua y no llamadas al juego.
+local MAX = 3
+local here = { n = 0, player = {}, x = {}, y = {}, z = {}, alive = {} }
+local fresh = false
+
+function LXBS.newFrame() fresh = false end
+Events.OnTick.Add(LXBS.newFrame)
+
+local function look()
+    if fresh then return here end
+    local n = 0
+    for i = 0, MAX do
+        local p = getSpecificPlayer(i)
+        if p then
+            n = n + 1
+            here.player[n], here.alive[n] = p, p:isAlive() == true
+            here.x[n], here.y[n], here.z[n] = p:getX(), p:getY(), p:getZ()
+        end
+    end
+    for i = n + 1, here.n do here.player[i] = nil end
+    here.n = n
+    fresh = true
+    return here
 end
 
 -- Itera los jugadores locales existentes (slots 0..3 pueden tener huecos).
@@ -52,18 +72,17 @@ function LXBS.SenderPlayer()
     return getSpecificPlayer(0) or LXBS.FirstLocalPlayer()
 end
 
--- Bandits llama a esta y a AnyLocalPlayerNear por cada bandido o zombi en cada cuadro: van
--- con un bucle simple, sin crear una funcion por llamada.
 function LXBS.NearestLocalPlayer(obj)
     if not obj then return getSpecificPlayer(0) end
+    local h = look()
+    if h.n == 1 then return h.player[1] end
     local ox, oy = obj:getX(), obj:getY()
     local best, bestD = nil, math.huge
-    for i = 0, 3 do
-        local p = getSpecificPlayer(i)
-        if p and p:isAlive() then
-            local dx, dy = p:getX() - ox, p:getY() - oy
+    for i = 1, h.n do
+        if h.alive[i] then
+            local dx, dy = h.x[i] - ox, h.y[i] - oy
             local d = dx * dx + dy * dy
-            if d < bestD then best, bestD = p, d end
+            if d < bestD then best, bestD = h.player[i], d end
         end
     end
     return best or getSpecificPlayer(0)
@@ -103,14 +122,10 @@ function LXBS.LightIndexFor(character)
 end
 
 function LXBS.AnyLocalPlayerNear(x, y, z, distSq, maxDz)
-    for i = 0, 3 do
-        local p = getSpecificPlayer(i)
-        if p then
-            local dx, dy = p:getX() - x, p:getY() - y
-            if dx * dx + dy * dy < distSq and math.abs(p:getZ() - z) < maxDz and p:isAlive() then
-                return true
-            end
-        end
+    local h = look()
+    for i = 1, h.n do
+        local dx, dy = h.x[i] - x, h.y[i] - y
+        if dx * dx + dy * dy < distSq and math.abs(h.z[i] - z) < maxDz and h.alive[i] then return true end
     end
     return false
 end
@@ -133,116 +148,21 @@ function LXBS.MasterPlayer(bandit)
     return LXBS.NearestLocalPlayer(bandit)
 end
 
--- =====================================================================
--- Cargador de parches de texto
--- =====================================================================
-
-local function readModFile(modId, rel)
-    local ok, reader = pcall(getModFileReader, modId, rel, false)
-    if not ok or not reader then return nil end
-    local lines = {}
-    local line = reader:readLine()
-    while line ~= nil do
-        lines[#lines + 1] = line
-        line = reader:readLine()
+-- El teclado es de quien no tiene mando. Si todos juegan con mando, sigue siendo del jugador 1.
+function LXBS.KeyboardPlayer()
+    for i = 0, MAX do
+        local p = getSpecificPlayer(i)
+        if p and p:getJoypadBind() == -1 then return p end
     end
-    reader:close()
-    return table.concat(lines, "\n") .. "\n"
+    return LXBS.SenderPlayer()
 end
 
-local function escapePattern(s)
-    return (string.gsub(s, "[%^%$%(%)%%%.%[%]%*%+%-%?]", function(c) return "%" .. c end))
-end
-
--- Reemplazo literal (sin patrones). Devuelve texto nuevo y cantidad de reemplazos.
-local function plainReplace(src, find, repl)
-    local pat = escapePattern(find)
-    local parts, pos, count = {}, 1, 0
-    while true do
-        local s, e = string.find(src, pat, pos)
-        if not s then break end
-        parts[#parts + 1] = string.sub(src, pos, s - 1)
-        parts[#parts + 1] = repl
-        pos = e + 1
-        count = count + 1
-    end
-    parts[#parts + 1] = string.sub(src, pos)
-    return table.concat(parts), count
-end
-
-local function countOccurrences(src, find)
-    local _, n = plainReplace(src, find, "")
-    return n
-end
-
--- Aplica la lista de parches a un texto. Devuelve texto, aplicados, omitidos y ausentes.
--- Bandits instala una carpeta por version del juego y el codigo cambia entre ellas: `alts`
--- son variantes del mismo parche y se usa la primera que encaje. `optional` marca parches
--- de algo que el autor quito en versiones nuevas: si no aparece no es un problema.
-local function applyPatches(src, patches)
-    local text, applied, skipped, absent = src, {}, {}, {}
-    for _, p in ipairs(patches) do
-        local variants = { p }
-        for _, alt in ipairs(p.alts or {}) do variants[#variants + 1] = alt end
-        local done, found, detail = false, 0, nil
-        for _, v in ipairs(variants) do
-            local expected = v.count or 1
-            local n = countOccurrences(text, v.find)
-            if n == expected then
-                text = plainReplace(text, v.find, v.repl)
-                done = true
-                break
-            end
-            found = found + n
-            if detail == nil or n > 0 then
-                detail = p.id .. " (encontrado " .. n .. ", esperado " .. expected .. ")"
-            end
-        end
-        if done then
-            applied[#applied + 1] = p.id
-        elseif p.optional and found == 0 then
-            absent[#absent + 1] = p.id
-        else
-            skipped[#skipped + 1] = detail
-        end
-    end
-    return text, applied, skipped, absent
-end
-
-LXBS._plainReplace = plainReplace -- expuestos para pruebas
-LXBS._applyPatches = applyPatches
-
--- rel: ruta dentro del mod Bandits (p.ej. "media/lua/client/BanditUpdate.lua")
--- patches: lista de { id=, find=, repl=, count=, alts=, optional= } (count = ocurrencias
--- exactas esperadas)
-function LXBS.LoadPatched(rel, patches)
-    local src = readModFile(LXBS.TARGET_MOD, rel)
-    if not src then
-        log("ERROR: no pude leer " .. rel .. " de " .. LXBS.TARGET_MOD .. ". Bandits activo? (archivo NO cargado)")
-        return false
-    end
-
-    local patched, applied, skipped, absent = applyPatches(src, patches)
-
-    local chunk, err = loadstring(patched, "@Bandits/" .. rel)
-    if not chunk then
-        log("ERROR compilando " .. rel .. " parcheado: " .. tostring(err) .. " -> uso el ORIGINAL sin parches")
-        chunk, err = loadstring(src, "@Bandits/" .. rel)
-        applied = {}
-        if not chunk then
-            log("ERROR compilando original " .. rel .. ": " .. tostring(err))
-            return false
-        end
-    end
-
-    LXBS.report[rel] = { applied = applied, skipped = skipped }
-    if #skipped > 0 then
-        log(rel .. ": " .. #applied .. " parches OK, OMITIDOS: " .. table.concat(skipped, "; "))
-    else
-        log(rel .. ": " .. #applied .. "/" .. (#patches - #absent) .. " parches OK")
-    end
-
-    if LXBS.DRY_RUN then return true end -- usado solo por el test offline
-    chunk()
-    return true
+-- El volumen de las voces baja al alejar la camara. Hay una sola salida de audio: manda quien la tiene mas cerca.
+function LXBS.ClosestCamera()
+    local best, bestZoom = nil, math.huge
+    LXBS.ForEachLocalPlayer(function(p, i)
+        local zoom = getCore():getZoom(i)
+        if p:isAlive() and zoom < bestZoom then best, bestZoom = p, zoom end
+    end)
+    return best or getSpecificPlayer(0)
 end

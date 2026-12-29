@@ -49,16 +49,6 @@ Events.OnWorldSound.Add(function(x, y, z, radius, volume, source)
     if not ok then LXBS.log("OnWorldSound: " .. tostring(err)) end
 end)
 
--- Resumen de parches al iniciar partida (queda en console.txt)
-Events.OnGameStart.Add(function()
-    local total, okCount = 0, 0
-    for rel, r in pairs(LXBS.report or {}) do
-        total = total + #r.applied + #r.skipped
-        okCount = okCount + #r.applied
-    end
-    LXBS.log("parches de pantalla dividida activos: " .. okCount .. "/" .. total)
-end)
-
 -- Opciones
 if PZAPI and PZAPI.ModOptions then
     local opts = PZAPI.ModOptions:create("LXBanditsSplit", getText("UI_LXBS_name"))
