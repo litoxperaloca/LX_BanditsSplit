@@ -1,8 +1,8 @@
--- LX_BanditsSplit: reemplaza este archivo de Bandits por un cargador que lee el
--- ORIGINAL de Bandits (media/lua/shared/BanditUtils.lua), aplica parches verificados para pantalla
--- dividida y lo ejecuta. Si Bandits cambia y un parche no encaja, se omite y se
--- avisa en console.txt (el archivo original sigue funcionando).
--- Generado por _claude_work/scripts/gen_bandits_split.py - no editar a mano.
+-- LX_BanditsSplit: lee el ORIGINAL de Bandits instalado
+-- (media/lua/shared/BanditUtils.lua),
+-- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
+-- encaja, se omite y se avisa en pantalla y en console.txt.
+-- Generado por gen_bandits_split.py: no editar a mano.
 require "LXBS_Core"
 
 LXBS.LoadPatched("media/lua/shared/BanditUtils.lua", {
@@ -45,6 +45,20 @@ LXBS.LoadPatched("media/lua/shared/BanditUtils.lua", {
 sendClientCommand(getSpecificPlayer(0), ]=],
         repl = [=[
 sendClientCommand(LXBS.SenderPlayer(), ]=],
+    },
+    {
+        id = "volumen_de_la_camara_mas_cercana",
+        count = 1,
+        find = [=[
+    local volumeZoom = 1
+
+    local player = getSpecificPlayer(0)
+]=],
+        repl = [=[
+    local volumeZoom = 1
+
+    local player = LXBS.ClosestCamera()
+]=],
     },
     {
         id = "linea_de_fuego_remitente",

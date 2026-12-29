@@ -12,6 +12,7 @@ description=[*][b]Players stop being indistinguishable[/b] - Outside online mult
 description=[*][b]Visibility uses your own light[/b] - How visible a character is was always computed with player 1's light level, which includes player 1's vision cone.
 description=[*][b]Companions follow who recruited them[/b] - A recruited companion followed player 1 no matter who recruited them.
 description=[*][b]Raids and ambient AI spread out[/b] - Raids spawn around any player. Bandit chatter and task sounds use the nearest player instead of player 1.
+description=[*][b]Raid markers for everyone[/b] - Each player gets their own arrow, on their half, with their own distance and direction.
 description=[*][b]Bandits investigate noise from anyone *(optional)*[/b] - When any local player makes a loud noise - a gunshot, an alarm, banging on a door - hostile bandits that heard it remember the…
 description=[/list]
 description=[b]Requires:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3268487204]Bandits[/url]
@@ -23,7 +24,7 @@ description=[b]Full details in English, Spanish and Russian:[/b] [url=https://gi
 description=
 description=[hr][/hr]
 description=[h2]Español[/h2]
-description=Arreglo de pantalla dividida (splitscreen, split screen, coop local de sillon) para Project Zomboid Build 42 (B42). Hace que los bandidos apunten al jugador correcto cuando 2, 3 o 4 comparten una pantalla, con teclado o mando.
+description=Arreglo de pantalla dividida (splitscreen, split screen, coop local de sillón) para Project Zomboid Build 42 (B42). Hace que los bandidos apunten al jugador correcto cuando 2, 3 o 4 comparten una pantalla, con teclado o mando.
 description=En pantalla dividida toda acción de los bandidos caía sobre el jugador 1, sin importar a quién apuntaran. El jugador 2 era un fantasma que no recibía golpes ni generaba consecuencias.
 description=
 description=[h2]Qué hace[/h2]
@@ -33,12 +34,13 @@ description=[*][b]Los jugadores dejan de ser indistinguibles[/b] - Fuera del mul
 description=[*][b]La visibilidad usa tu propia luz[/b] - Qué tan visible es un personaje se calculaba siempre con el nivel de luz del jugador 1, que incluye su cono de visión.
 description=[*][b]Los compañeros siguen a quien los reclutó[/b] - Un compañero reclutado seguía al jugador 1 sin importar quién lo hubiera reclutado.
 description=[*][b]Las incursiones y la IA de ambiente se reparten[/b] - Las incursiones aparecen alrededor de cualquier jugador.
+description=[*][b]Marcadores de incursión para todos[/b] - Cada jugador tiene su flecha, en su mitad, con su distancia y su dirección.
 description=[*][b]Los bandidos investigan ruidos de cualquiera *(opcional)*[/b] - Cuando cualquier jugador local hace un ruido fuerte - un disparo, una alarma, golpear una puerta - los bandidos hostiles que lo…
 description=[/list]
 description=[b]Requiere:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3268487204]Bandits[/url]
 description=[b]Cargá este DESPUÉS de[/b] Bandits2.
 description=[b]Instalación:[/b] Suscribite y activalo en Mods, en el menú principal. En pantalla dividida, con activarlo una vez alcanza para todos.
-description=[b]Opciones:[/b] Opciones → MODS → [b]LX Bandits arreglo pantalla dividida[/b]. Los arreglos de pantalla dividida están siempre activos; las opciones solo controlan la IA opcional de investigar ruidos y su radio mínimo.
+description=[b]Opciones:[/b] Opciones → MODS → [b]LX Bandits: arreglo de pantalla dividida[/b]. Los arreglos de pantalla dividida están siempre activos; las opciones solo controlan la IA opcional de investigar ruidos y su radio mínimo.
 description=[b]Licencia:[/b] CC0 1.0 - dominio público. Hacé lo que quieras, sin pedir permiso.
 description=[b]Detalle completo en inglés, español y ruso:[/b] [url=https://github.com/litoxperaloca/LX_BanditsSplit]GitHub[/url]
 description=
@@ -54,6 +56,7 @@ description=[*][b]Игроки перестают быть неразличим�
 description=[*][b]Видимость считается по вашему свету[/b] - Насколько персонаж заметен, всегда считалось по уровню освещения…
 description=[*][b]Напарники следуют за тем, кто их нанял[/b] - Нанятый напарник шёл за первым игроком независимо от того, кто его…
 description=[*][b]Рейды и фоновый ИИ распределяются[/b] - Рейды появляются вокруг любого игрока.
+description=[*][b]Метки рейдов для всех[/b] - У каждого игрока своя стрелка на своей половине экрана.
 description=[*][b]Бандиты расследуют шум от любого *(необязательно)*[/b] - Когда любой локальный игрок создаёт громкий звук - выстрел…
 description=[/list]
 description=[b]Требует:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3268487204]Bandits[/url]

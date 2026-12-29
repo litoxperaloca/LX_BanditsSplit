@@ -1,8 +1,8 @@
--- LX_BanditsSplit: reemplaza este archivo de Bandits por un cargador que lee el
--- ORIGINAL de Bandits (media/lua/client/BanditPlayer.lua), aplica parches verificados para pantalla
--- dividida y lo ejecuta. Si Bandits cambia y un parche no encaja, se omite y se
--- avisa en console.txt (el archivo original sigue funcionando).
--- Generado por _claude_work/scripts/gen_bandits_split.py - no editar a mano.
+-- LX_BanditsSplit: lee el ORIGINAL de Bandits instalado
+-- (media/lua/client/BanditPlayer.lua),
+-- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
+-- encaja, se omite y se avisa en pantalla y en console.txt.
+-- Generado por gen_bandits_split.py: no editar a mano.
 require "LXBS_Core"
 
 LXBS.LoadPatched("media/lua/client/BanditPlayer.lua", {
@@ -27,6 +27,31 @@ BanditPlayer.GetPlayerById = function(id)
         master = getSpecificPlayer(0)]=],
         repl = [=[
         master = LXBS.MasterPlayer(bandit)]=],
+    },
+    {
+        id = "edificios_visitados_por_todos",
+        group = "edificios",
+        count = 1,
+        find = [=[
+local UpdateVisitedBuildings = function()
+    if isServer() then return end
+    local player = getSpecificPlayer(0)
+    if not player then return end
+]=],
+        repl = [=[
+local lxVisited = function(player)
+]=],
+    },
+    {
+        id = "edificios_visitados_por_todos_2",
+        group = "edificios",
+        count = 1,
+        find = [=[
+Events.EveryTenMinutes.Add(UpdateVisitedBuildings)
+]=],
+        repl = [=[
+Events.EveryTenMinutes.Add(function() if not isServer() then LXBS.ForEachLocalPlayer(lxVisited) end end)
+]=],
     },
     {
         id = "estado_online_todos_los_jugadores",

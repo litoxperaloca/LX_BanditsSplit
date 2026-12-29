@@ -2,6 +2,26 @@
 
 All notable changes to **LX Bandits Split-Screen Fix**.
 
+## v1.1.0
+
+### Added
+
+- Raid markers for every player: each one gets their own arrow, on their half of the screen, with their own distance and direction. If a player moved theirs, it stays where they left it. When someone joins, the ones on screen are rearranged.
+- A notice on screen when an update of Bandits changed something this mod patches.
+
+### Fixed
+
+- Wandering groups that show up near both players come for the closest one, not for the last one to join.
+- Guard posts are placed by whoever is on the keyboard, not always by player 1.
+- Visited buildings are recorded for every player.
+- Bandits' voices follow the closest camera instead of player 1's zoom.
+- Breaking barricades, damaging vehicles, taking water and turning into zombies no longer get lost when player 1 is not in the game.
+
+### Changed
+
+- Players and their positions are read once per frame. Bandits asks who is near for every bandit and zombie on every frame, and each question went to the game.
+- Spanish options text with its accents.
+
 ## v1.0.1
 
 Update for the Bandits release of December 27, 2026 (its 42.22 folder). Eight patches no longer matched and were being skipped.
