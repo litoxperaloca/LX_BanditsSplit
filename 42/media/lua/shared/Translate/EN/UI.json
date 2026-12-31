@@ -4,5 +4,7 @@
     "UI_LXBS_investigate": "Bandits investigate any player's loud noises",
     "UI_LXBS_investigate_tip": "Hostile bandits that hear a loud noise (gunshot, alarm...) made by any local player go check the spot.",
     "UI_LXBS_radius": "Minimum noise radius",
-    "UI_LXBS_radius_tip": "Noises smaller than this (in tiles) are ignored. Gunshots are usually 30+."
+    "UI_LXBS_radius_tip": "Noises smaller than this (in tiles) are ignored. Gunshots are usually 30+.",
+    "UI_LXBS_rest": "Less work with many zombies",
+    "UI_LXBS_rest_desc": "Bandits checks every zombie on every frame. With no bandits nearby, this checks them one frame out of five. It does nothing online."
 }

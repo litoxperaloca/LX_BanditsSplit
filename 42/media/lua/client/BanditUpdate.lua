@@ -4,6 +4,7 @@
 -- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_bandits_split.py: no editar a mano.
 require "LXBS_Core"
+require "LXBS_Rest"
 
 LXBS.LoadPatched("media/lua/client/BanditUpdate.lua", {
     {
@@ -151,5 +152,15 @@ sendClientCommand(getSpecificPlayer(0), ]=],
 sendClientCommand(LXBS.SenderPlayer(), ]=],
             },
         },
+    },
+    {
+        id = "zombis_en_descanso",
+        count = 1,
+        find = [=[
+Events.OnZombieUpdate.Add(OnBanditUpdate)
+]=],
+        repl = [=[
+Events.OnZombieUpdate.Add(LXBS.Resting(OnBanditUpdate))
+]=],
     },
 })

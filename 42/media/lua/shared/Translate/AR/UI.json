@@ -4,5 +4,7 @@
     "UI_LXBS_investigate": "Los bandidos investigan ruidos fuertes de cualquier jugador",
     "UI_LXBS_investigate_tip": "Los bandidos hostiles que oyen un ruido fuerte (disparo, alarma...) de cualquier jugador local van a revisar el lugar.",
     "UI_LXBS_radius": "Radio mínimo del ruido",
-    "UI_LXBS_radius_tip": "Los ruidos más chicos que esto (en casillas) se ignoran. Un disparo suele ser 30 o más."
+    "UI_LXBS_radius_tip": "Los ruidos más chicos que esto (en casillas) se ignoran. Un disparo suele ser 30 o más.",
+    "UI_LXBS_rest": "Menos trabajo con muchos zombis",
+    "UI_LXBS_rest_desc": "Bandits revisa a cada zombi en cada cuadro. Sin bandidos cerca, los revisa uno de cada cinco cuadros. En una partida online no hace nada."
 }

@@ -55,7 +55,10 @@ if PZAPI and PZAPI.ModOptions then
     opts:addDescription(getText("UI_LXBS_desc"))
     local tInv = opts:addTickBox("INVESTIGATE", getText("UI_LXBS_investigate"), true, getText("UI_LXBS_investigate_tip"))
     local sRad = opts:addSlider("MIN_RADIUS", getText("UI_LXBS_radius"), 6, 40, 1, 12, getText("UI_LXBS_radius_tip"))
+    local tRest = opts:addTickBox("REST", getText("UI_LXBS_rest"), true)
+    opts:addDescription(getText("UI_LXBS_rest_desc"))
     opts.apply = function(self)
+        LXBS.opt.rest = tRest:getValue() == true
         LXBS.opt.investigate = tInv:getValue() == true
         LXBS.opt.minRadius = sRad:getValue()
     end
