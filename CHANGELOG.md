@@ -2,6 +2,14 @@
 
 All notable changes to **LX Bandits Split-Screen Fix**.
 
+## v1.2.0
+
+### Changed
+
+- Bandits checks every zombie on every frame, even with no bandit around. An ordinary zombie with no bandit within about 40 tiles is now checked one frame out of five. Measured outside the game with 100 zombies: from 31 to 9 engine calls per zombie, and from about 2.8 to 1.1 ms per frame. With bandits nearby nothing changes.
+- New zombies, crawlers, dying ones and anything about to become a bandit are still checked right away. It does nothing online.
+- New option to turn it off: "Less work with many zombies".
+
 ## v1.1.0
 
 ### Added

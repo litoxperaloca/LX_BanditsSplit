@@ -6,7 +6,7 @@
 
 > In split-screen every bandit action landed on player 1, whoever it was aimed at. Player 2 was a ghost that took no hits and dealt no consequences.
 
-`Project Zomboid B42.21+` · `v1.1.0` · `CC0`
+`Project Zomboid B42.21+` · `v1.2.0` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 
@@ -33,6 +33,7 @@ B42 keeps improving controller support, but it is still rough, and the aim-and-s
 - **Raids and ambient AI spread out** — Raids spawn around any player. Bandit chatter and task sounds use the nearest player instead of player 1. The kill counter on the character screen shows that screen's player's kills.
 - **Raid markers for everyone** — The arrow that warns you about an arriving group was only for player 1, right on the dividing line. Now each player gets their own, on their half, with their own distance and direction.
 - **Bandits investigate noise from anyone *(optional)*** — When any local player makes a loud noise — a gunshot, an alarm, banging on a door — hostile bandits that heard it remember the spot and go check it. Bandits already walks to a remembered position when it cannot see anyone; this just makes both players able to create one. Toggle and noise threshold in the options.
+- **Less work with many zombies** — Bandits checks every single zombie on every frame, even with no bandit around. An ordinary zombie with no bandit within about 40 tiles is now checked one frame out of five. New zombies, crawlers, dying ones and anything about to become a bandit are still checked right away. It does nothing online.
 
 ### Requirements
 
@@ -59,7 +60,7 @@ Subscribe on the Workshop page. Steam downloads it; then start Project Zomboid, 
 
 ### Options
 
-Options → MODS → **LX Bandits Split-Screen Fix**. The split-screen fixes are always on; the options only control the optional noise-investigation AI and its minimum noise radius.
+Options → MODS → **LX Bandits Split-Screen Fix**. The split-screen fixes are always on; the options control the optional noise-investigation AI, its minimum noise radius and the lighter zombie check.
 
 ### Notes
 
@@ -114,6 +115,7 @@ La B42 viene mejorando el soporte de mando, pero todavía deja mucho que desear,
 - **Las incursiones y la IA de ambiente se reparten** — Las incursiones aparecen alrededor de cualquier jugador. La charla de los bandidos y los sonidos de tareas usan al jugador más cercano en vez del 1. El contador de bajas de la pantalla de personaje muestra las bajas del jugador de esa pantalla.
 - **Marcadores de incursión para todos** — La flecha que avisa que llega un grupo era solo del jugador 1, y quedaba justo sobre la línea del medio. Ahora cada uno tiene la suya, en su mitad, con su distancia y su dirección.
 - **Los bandidos investigan ruidos de cualquiera *(opcional)*** — Cuando cualquier jugador local hace un ruido fuerte — un disparo, una alarma, golpear una puerta — los bandidos hostiles que lo escucharon guardan el lugar y van a revisarlo. Bandits ya camina hasta una posición recordada cuando no ve a nadie; esto solo hace que ambos jugadores puedan generar una. Interruptor y umbral de ruido en las opciones.
+- **Menos trabajo con muchos zombis** — Bandits revisa a cada zombi en cada cuadro, aunque no haya ningún bandido. Un zombi común sin bandidos a menos de unas 40 casillas ahora se revisa uno de cada cinco cuadros. Los zombis nuevos, los que se arrastran, los que se están muriendo y los que están por convertirse en bandidos se siguen revisando en el momento. En una partida online no hace nada.
 
 ### Requisitos
 
@@ -141,7 +143,7 @@ alcanza para todos los jugadores.
 
 ### Opciones
 
-Opciones → MODS → **LX Bandits: arreglo de pantalla dividida**. Los arreglos de pantalla dividida están siempre activos; las opciones solo controlan la IA opcional de investigar ruidos y su radio mínimo.
+Opciones → MODS → **LX Bandits: arreglo de pantalla dividida**. Los arreglos de pantalla dividida están siempre activos; las opciones controlan la IA opcional de investigar ruidos, su radio mínimo y la revisión más liviana de los zombis.
 
 ### Notas
 
@@ -196,6 +198,7 @@ B42 продолжает улучшать поддержку контролле�
 - **Рейды и фоновый ИИ распределяются** — Рейды появляются вокруг любого игрока. Реплики бандитов и звуки задач используют ближайшего игрока, а не первого. Счётчик убийств в окне персонажа показывает убийства игрока этого экрана.
 - **Метки рейдов для всех** — Стрелка, предупреждающая о приближении группы, была только у первого игрока и висела прямо на линии раздела. Теперь у каждого своя, на своей половине, со своим расстоянием и направлением.
 - **Бандиты расследуют шум от любого *(необязательно)*** — Когда любой локальный игрок создаёт громкий звук — выстрел, сигнализацию, удары в дверь — враждебные бандиты, услышавшие его, запоминают место и идут проверить. Bandits и так идёт к запомненной позиции, когда никого не видит; это лишь позволяет обоим игрокам такую позицию создавать. Переключатель и порог громкости в настройках.
+- **Меньше работы при большом числе зомби** — Bandits проверяет каждого зомби в каждом кадре, даже если бандитов нет. Обычный зомби без бандитов ближе примерно 40 клеток теперь проверяется раз в пять кадров. Новые, ползущие, умирающие и те, кто вот-вот станет бандитом, проверяются сразу. В сетевой игре не работает.
 
 ### Требования
 
@@ -223,7 +226,7 @@ B42 продолжает улучшать поддержку контролле�
 
 ### Настройки
 
-Настройки → МОДЫ → **LX Bandits: исправление разделённого экрана**. Исправления разделённого экрана работают всегда; настройки управляют только необязательным ИИ расследования шума и минимальным радиусом звука.
+Настройки → МОДЫ → **LX Bandits: исправление разделённого экрана**. Исправления разделённого экрана работают всегда; настройки управляют необязательным ИИ расследования шума, минимальным радиусом звука и облегчённой проверкой зомби.
 
 ### Примечания
 

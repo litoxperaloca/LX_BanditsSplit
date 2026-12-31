@@ -28,5 +28,15 @@
     "EN": "Noises smaller than this (in tiles) are ignored. Gunshots are usually 30+.",
     "ES": "Los ruidos más chicos que esto (en casillas) se ignoran. Un disparo suele ser 30 o más.",
     "RU": "Звуки меньше этого значения (в клетках) игнорируются. Выстрел обычно 30 и больше."
+  },
+  "UI_LXBS_rest": {
+    "EN": "Less work with many zombies",
+    "ES": "Menos trabajo con muchos zombis",
+    "RU": "Меньше нагрузки при большом числе зомби"
+  },
+  "UI_LXBS_rest_desc": {
+    "EN": "Bandits checks every zombie on every frame. With no bandits nearby, this checks them one frame out of five. It does nothing online.",
+    "ES": "Bandits revisa a cada zombi en cada cuadro. Sin bandidos cerca, los revisa uno de cada cinco cuadros. En una partida online no hace nada.",
+    "RU": "Bandits проверяет каждого зомби в каждом кадре. Если бандитов рядом нет, проверка идёт раз в пять кадров. В сетевой игре не работает."
   }
 }
